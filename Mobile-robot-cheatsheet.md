@@ -1,4 +1,4 @@
-On the Linux computer, to connect to robot Ros master:
+On the **Linux computer,** to connect to robot Ros master:
 
     export ROS_MASTER_URI=http://Hostname:11311
     cd ~/catkin_ws
@@ -8,8 +8,16 @@ If cannot connect, add the IP address of the robot to /etc/hosts file on the com
 
     sudo nano /etc/hosts
 
-Back to the mobile robot, to see and resurrect the launch files on the robot:
+Back to the **mobile robot**, to see and resurrect the launch files on the robot:
 
     screen -r bringup
     ctrl+C
     ent + R + ent
+
+To launch the robot arm on the robot:
+
+    roslaunch summit_xl_bringup arm_complete.launch run_traj_control:=true
+
+Launch the file servers on the robot to be able to retrieve files from other computers:
+
+    roslaunch file_server file_server.launch
