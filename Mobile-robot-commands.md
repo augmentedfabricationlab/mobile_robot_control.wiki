@@ -1,0 +1,15 @@
+On the Linux computer, to connect to robot Ros master:
+
+    export ROS_MASTER_URI=http://Hostname:11311
+    cd ~/catkin_ws
+    source devel/setup.bash
+
+If cannot connect, add the IP address of the robot to /etc/hosts file on the computer, and add the IP address of the computer to /etc/hosts file on the robot by running the line below and editing the file.
+
+    sudo nano /etc/hosts
+
+Back to the mobile robot, to see and resurrect the launch files on the robot:
+
+    screen -r bringup
+    ctrl+C
+    ent + R + ent
