@@ -9,3 +9,21 @@
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
 --> changed load_kinematics_file default from false to true
+
+* updated ubuntu:
+`rosdep update
+sudo apt-get update
+sudo apt-get dist-upgrade`
+
+* installed moveit
+`sudo apt install ros-melodic-moveit`
+
+* rebuilt the pcan driver following http://www.peak-system.com/fileadmin/media/linux/files/PCAN-Driver-Linux_UserMan_eng.pdf
+driver can be found in the downloads folder on the robot
+Binaries: Netdev
+Copied rules file from vogui_packages in the untarred folder
+
+* Wheels not transitioning from UnknownDeviceStatus to OpEnabled:
+stop the `screen -r bringup` (Ctrl-C)
+unplug the PEAK adapter (inside the robot front-right)
+restart the internal pc
