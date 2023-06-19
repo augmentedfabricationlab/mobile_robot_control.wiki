@@ -34,3 +34,21 @@ https://github.com/RobotnikAutomation/barrett_hand/issues/13 \
 stop the `screen -r bringup` (Ctrl-C) \
 unplug the PEAK adapter (inside the robot front-right) \
 restart the internal pc
+
+* Setup RT kernel:
+sudo apt install build-essential git libssl-dev libelf-dev
+sudo apt install flex bison
+
+https://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/
+https://cdn.kernel.org/pub/linux/kernel/v5.x/
+
+https://chenna.me/blog/2020/02/23/how-to-setup-preempt-rt-on-ubuntu-18-04/
+
+cp -v /boot/config-$(uname -r) .config
+make olddefconfig
+
+scripts/config --set-str SYSTEM_TRUSTED_KEYS ""
+comment out: CONFIG_DEBUG_INFO_BTF
+
+make deb-pkg -j $(nproc)
+
