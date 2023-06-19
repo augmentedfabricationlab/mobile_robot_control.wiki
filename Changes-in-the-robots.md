@@ -35,20 +35,32 @@ stop the `screen -r bringup` (Ctrl-C) \
 unplug the PEAK adapter (inside the robot front-right) \
 restart the internal pc
 
-* Setup RT kernel:
-sudo apt install build-essential git libssl-dev libelf-dev
-sudo apt install flex bison
+* Setup RT kernel: \
+`sudo apt install build-essential git libssl-dev libelf-dev` \
+`sudo apt install flex bison` \
+https://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/ \
+`wget https://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/patch-5.4.242-rt81.patch.xz` \
+`wget https://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/patch-5.4.242-rt81.patch.sign` \
+https://cdn.kernel.org/pub/linux/kernel/v5.x/ \
+`wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.4.242.tar.xz` \
+`wget https://cdn.kernel.org/pub/linux/kernel/v5.x/linux-5.4.242.tar.sign` \
+Unpacking \
+`xz -cd linux-5.4.242.tar.xz | tar xvf -` \
+`cd linux-5.4.242` \
+Apply patch \
+`xzcat ../patch-5.4.242-rt81.patch.xz | patch -p1` \
+Set config \
+`cp -v /boot/config-$(uname -r) .config` \
+`make olddefconfig` \
+`make menuconfig` \
+Change PREEMPTION_MODEL to "Fully Preemptible Kernel" \
+`scripts/config --set-str SYSTEM_TRUSTED_KEYS ""` \
+comment out: CONFIG_DEBUG_INFO_BTF \
+Make package \
+`make deb-pkg -j $(nproc)` \
 
-https://cdn.kernel.org/pub/linux/kernel/projects/rt/5.4/
-https://cdn.kernel.org/pub/linux/kernel/v5.x/
-
+References: \
 https://chenna.me/blog/2020/02/23/how-to-setup-preempt-rt-on-ubuntu-18-04/
+https://github.com/frankaemika/libfranka/issues/62
 
-cp -v /boot/config-$(uname -r) .config
-make olddefconfig
-
-scripts/config --set-str SYSTEM_TRUSTED_KEYS ""
-comment out: CONFIG_DEBUG_INFO_BTF
-
-make deb-pkg -j $(nproc)
 
