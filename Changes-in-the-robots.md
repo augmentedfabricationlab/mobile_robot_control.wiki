@@ -62,5 +62,5 @@ Make package \
 References: \
 https://chenna.me/blog/2020/02/23/how-to-setup-preempt-rt-on-ubuntu-18-04/
 https://github.com/frankaemika/libfranka/issues/62
-
+https://stackoverflow.com/questions/51669724/install-rt-linux-patch-for-ubuntu
 
