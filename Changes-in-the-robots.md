@@ -54,8 +54,7 @@ Set config \
 `make olddefconfig` \
 `make menuconfig` \
 Change PREEMPTION_MODEL to "Fully Preemptible Kernel" \
-`scripts/config --set-str SYSTEM_TRUSTED_KEYS ""` \
-comment out: CONFIG_DEBUG_INFO_BTF \
+`scripts/config --disable SYSTEM_TRUSTED_KEYS --disable SYSTEM_REVOCATION_KEYS --disable CONFIG_DEBUG_INFO_BTF`
 Make package \
 `make deb-pkg -j $(nproc)` \
 
