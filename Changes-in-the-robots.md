@@ -9,8 +9,8 @@
 
 * Changed urdf "SHRXL-200102AB.urdf.xacro" to be in line with the "rbvogui_xl_lift_ur10e.urdf.xacro" \
 Replaced the folders from newly received package: \
-* rbvogui_description
-* robotnik_sensors
+rbvogui_description \
+robotnik_sensors
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
 --> changed load_kinematics_file default from false to true
