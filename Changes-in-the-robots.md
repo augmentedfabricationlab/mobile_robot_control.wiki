@@ -7,7 +7,10 @@
 --> under arm controllers, added the line
 `<arg name="prefix" value=""/>` to avoid the prefix "robot_"
 
-* Changed urdf "SHRXL-200102AB.urdf.xacro" to be in line with the "rbvogui_xl_lift_ur10e.urdf.xacro"
+* Changed urdf "SHRXL-200102AB.urdf.xacro" to be in line with the "rbvogui_xl_lift_ur10e.urdf.xacro" \
+Replaced the folders from newly received package: \
+* rbvogui_description
+* robotnik_sensors
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
 --> changed load_kinematics_file default from false to true
@@ -31,9 +34,8 @@ https://github.com/RobotnikAutomation/barrett_hand/issues/13 \
 
 
 * Wheels not transitioning from UnknownDeviceStatus to OpEnabled: \
-stop the `screen -r bringup` (Ctrl-C) \
-unplug the PEAK adapter (inside the robot front-right) \
-restart the internal pc
+copy rules file from catkin_ws to the peak driver folder before building \
+build and install the peak-driver
 
 * Setup RT kernel: \
 `sudo apt install build-essential git libssl-dev libelf-dev` \
