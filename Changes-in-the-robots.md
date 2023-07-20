@@ -11,6 +11,8 @@
 Replaced the folders from newly received package: \
 rbvogui_description \
 robotnik_sensors
+Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf.xacro at /home/robot/catkin_ws/src/vogui_packages/others/ewellix_description/urdf
+
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
 --> changed load_kinematics_file default from false to true
