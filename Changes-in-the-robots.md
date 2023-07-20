@@ -14,6 +14,12 @@ robotnik_sensors
 Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf and ewellix_lift_700mm.urdf.xacro at /home/robot/catkin_ws/src/vogui_packages/others/ewellix_description/urdf
 And the mesh position in ewellix_lift_700mm.urdf: "robot_ewellix_lift_base_link"> from xyz="0 0 0" to xyz="0 0 -0.11"
 
+        <joint name="${prefix}arm_base_joint" type="fixed">
+            <origin xyz="0 0 0.015" rpy="0 0 -0.785398"/>
+            <parent link="${prefix}ewellix_lift_top_link" />
+            <child link="${prefix}arm_base_link" />
+        </joint>
+
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
 --> changed load_kinematics_file default from false to true
