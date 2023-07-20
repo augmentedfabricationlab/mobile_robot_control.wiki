@@ -11,7 +11,8 @@
 Replaced the folders from newly received package: \
 rbvogui_description \
 robotnik_sensors
-Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf.xacro at /home/robot/catkin_ws/src/vogui_packages/others/ewellix_description/urdf
+Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf and ewellix_lift_700mm.urdf.xacro at /home/robot/catkin_ws/src/vogui_packages/others/ewellix_description/urdf
+And the mesh position in ewellix_lift_700mm.urdf: "robot_ewellix_lift_base_link"> from xyz="0 0 0" to xyz="0 0 -0.11"
 
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
