@@ -7,7 +7,7 @@
 --> under arm controllers, added the line
 `<arg name="prefix" value=""/>` to avoid the prefix "robot_"
 
-* Changed urdf "SHRXL-200102AB.urdf.xacro" to be in line with the "rbvogui_xl_lift_ur10e.urdf.xacro" \
+* Changed urdf "SHRXL-200102AB.urdf.xacro" (/home/robot/catkin_ws/src/vogui_packages/robot/rbvogui_common/rbvogui_description/robots) to be in line with the "rbvogui_xl_lift_ur10e.urdf.xacro" \
 Replaced the folders from newly received package: \
 rbvogui_description \
 robotnik_sensors
