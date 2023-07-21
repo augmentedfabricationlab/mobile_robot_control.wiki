@@ -15,7 +15,7 @@ Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf and
 And the mesh position in ewellix_lift_700mm.urdf: "robot_ewellix_lift_base_link"> from xyz="0 0 0" to xyz="0 0 -0.11"
 
         <joint name="${prefix}arm_base_joint" type="fixed">
-            <origin xyz="0 0 0.015" rpy="0 0 -0.785398"/>
+            <origin xyz="0 0 0.015" rpy="0 0 -0.785398"/> to 2.35619449019
             <parent link="${prefix}ewellix_lift_top_link" />
             <child link="${prefix}arm_base_link" />
         </joint>
