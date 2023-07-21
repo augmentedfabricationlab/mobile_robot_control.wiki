@@ -11,15 +11,32 @@
 Replaced the folders from newly received package: \
 rbvogui_description \
 robotnik_sensors
-Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf and ewellix_lift_700mm.urdf.xacro at /home/robot/catkin_ws/src/vogui_packages/others/ewellix_description/urdf
+
+* Also changed the ewellix height from 0.73 to 0.62 in ewellix_lift_700mm.urdf and ewellix_lift_700mm.urdf.xacro at /home/robot/catkin_ws/src/vogui_packages/others/ewellix_description/urdf. \
 And the mesh position in ewellix_lift_700mm.urdf: "robot_ewellix_lift_base_link"> from xyz="0 0 0" to xyz="0 0 -0.11"
 
+* IMPORTANT ABOUT ROBOT ARM BASE ORIENTATION:
+
+> * Both the "SHRXL-200102AB.urdf.xacro" and "SHRXL-200102AB.urdf" (used in moveit config) have the below orientation for the arm base joint.
+
         <joint name="${prefix}arm_base_joint" type="fixed">
-            <origin xyz="0 0 0.015" rpy="0 0 -0.785398"/> to 2.35619449019
+            <origin xyz="0 0 0.015" rpy="0 0 -0.785398"/>
             <parent link="${prefix}ewellix_lift_top_link" />
             <child link="${prefix}arm_base_link" />
         </joint>
 
+> * While the "rbvogui_xl_lift_ur10e_indoor.urdf" and "rbvogui_xl_lift_ur10e.urdf" have it like below.
+
+        <joint name="${prefix}arm_base_joint" type="fixed">
+            <origin xyz="0 0 0.015" rpy="0 0 2.35619449019"/>
+            <parent link="${prefix}ewellix_lift_top_link" />
+            <child link="${prefix}arm_base_link" />
+        </joint>
+
+> * This means that base and base link are oriented in ROS to other side. You should be able to use ROS loaded robot to use for move-it planning and control the robot in joint space. However it WON'T work in cartesian space, will be 180 degrees rotated. \
+todo: We can have a walk around of this by setting the robot.RCF statically instead of loading from model, but this requires first discussion.
+
+> * If you load locally, you can control the robot in cartesian space and the joint space. Also be able use the move-it planning.
 
 * home/catkin_ws/src/vogui_packages/robot_bringup/launch/bringup/description/rbvogui_xl_launch.xml
 --> changed load_kinematics_file default from false to true
