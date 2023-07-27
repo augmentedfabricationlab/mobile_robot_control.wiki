@@ -9,6 +9,7 @@ Relevant
 * Both robot AA and AB are still running the original vogui_packages, they still require updating with the newly received packages
 * Emergency button press causes the robot to lose localization: _Check if the robot_odom topic keeps publishing when the button is pressed._
 * Robot AA sometimes vibrates heavily from inside the platform when either moving the base or the manipulator.
+* Robot AA lift does not operate over ROS
 
 Desired
 * Robot uses 3D LiDAR for 2D SLAM, should be capable of performing 3D SLAM with ideally higher accuracies.
