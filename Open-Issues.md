@@ -2,6 +2,7 @@ Urgent
 * ~~Robot AB back_left wheel is turned 180 degrees and as a result is **immobile**~~
 
 Relevant
+* Robot cooperative control, how to include both robots within one ROS environment? (Relates to communication between the systems and collision-free planning)
 * Robots cannot be placed in the same local network, as they have the same IP addresses.
 * Placing the robots in a different network, removes the capability of controlling the UR10e's using direct control
 * Robot AB experiences sudden shutoffs, and the robot BMS needs to be reset to be able to turn it back on. (same goes when the robot shuts off on low battery)
