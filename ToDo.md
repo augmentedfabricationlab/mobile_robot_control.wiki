@@ -12,7 +12,7 @@ Final correct URDF creation (robot and docker):
 11. Create docker compose files for AA and AB, both indoor and outdoor (4)
 
 Grasshopper updates with corrected URDF:
-1. Naming conventions should correspond to the MobileRobot class
+1. Naming conventions should correspond to the MobileRobot class, especially in visualize robot block, and make it a ghcomponent not compas fab one.
 2. Remove local loading of the mobile robot
 3. options to load from docker, robot (AA and AB), (from linux machine)
 4. Check speed of the inverse_kinematics vs analytical
