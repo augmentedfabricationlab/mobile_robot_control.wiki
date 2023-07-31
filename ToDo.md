@@ -1,4 +1,4 @@
-Final correct URDF creation:
+Final correct URDF creation (robot and docker):
 1. Update universal_robot on mobile platform
 2. Recreate URDF, verify rotations (arm, wheels, etc)
 3. Check heights of all robot parts (return to step 2)
@@ -9,7 +9,15 @@ Final correct URDF creation:
 8. ~Verify local loading in grasshopper~
 9. Create holy folder with final URDF/XACRO files.
 10. ~If we stick to ROS convention, add the transformation for UR direct use.~ Not required anymore
+11. Create docker compose files for AA and AB, both indoor and outdoor (4)
 
+Grasshopper updates with corrected URDF:
+1. Naming conventions should correspond to the MobileRobot class
+2. Remove local loading of the mobile robot
+3. options to load from docker, robot (AA and AB), (from linux machine)
+4. Check speed of the inverse_kinematics vs analytical
+5. Argument wheel_type no longer relevant, the TF frames should be coming from the ROS
+6. Integrate necessary transformations for inverse_kinematics and planning into the MobileRobot class.
 
 * Check true lift translation by using ROS (measure)
 * On mobile_robot class, if robot is loaded locally, define a fixed top_lift_frame from forward kinematics at initialization.
