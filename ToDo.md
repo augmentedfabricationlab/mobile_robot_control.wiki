@@ -18,7 +18,7 @@ Grasshopper updates with corrected URDF:
 4. Check speed of the inverse_kinematics vs analytical
 5. Argument wheel_type no longer relevant, the TF frames should be coming from the ROS
 6. Integrate necessary transformations for inverse_kinematics and planning into the MobileRobot class.
-7. Document which transformations are necessary for which action. (for motion planing etc.)
+7. Document which transformations are necessary for which action. (for motion planing etc.) Make visualization.
 8. Make transformations into methods like from_WCF_to_BCF(frame_WCF) from_BCF_to_WCF(frame_BCF) etc. 
 
 * Check true lift translation by using ROS (measure)
