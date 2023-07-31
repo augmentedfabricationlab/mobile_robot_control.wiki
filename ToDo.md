@@ -11,6 +11,7 @@ Final correct URDF creation:
 10. If we stick to ROS convention, add the transformation for UR direct use.
 
 
+* Check true lift translation by using ROS (measure)
 * On mobile_robot class, if robot is loaded locally, define a fixed top_lift_frame from forward kinematics at initialization.
 If robot is loaded from ROS, make a set_RCF_from_ROS() method, that can subscribe to the tf tree for robot_arm_base_link in robot_odom. Use this at initialization, and before any localization to update the RCF correctly.
  
