@@ -3,7 +3,10 @@
 
 ### Faults
 * Wheels flicker between READY_TO_SWITCH_ON SWITCH_ON_DISABLED, and set_sync_parameters \
-robotnik_base_hw: the hardware is not ready
+robotnik_base_hw: the hardware is not ready \
+ConfigurePDO]: MotorDriveI-3::ConfigurePDO:1800: Destroying PDO -> [22 0 18 1 | 83 1 0 80] \
+MotorDriveI-4::SwitchToStatus: Node 4: Drive status changed from READY_TO_SWITCH_ON to SWITCH_ON_DISABLED \
+
 
 * /charge_manager: Trying to set the output a higher freq than allowed
 * rosdep install --from-paths src --ignore-src -r -y \
