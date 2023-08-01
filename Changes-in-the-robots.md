@@ -20,6 +20,8 @@ cmd_vel_topic_name = rospy.get_param(self.node_name + "/cmd_vel") \
 to \
 cmd_vel_topic_name = rospy.get_param("~cmd_vel_topic", "robotnik_base_control/cmd_vel")
 
+https://askubuntu.com/questions/1183098/dock-disappeared-after-upgrade-to-ubuntu-19-10-only-visible-in-activities-overv
+
 # In the AA & AB:
 
 * home/robot/catkin_ws/src/vogui_packages/manipulation/universal_robot/ur_e_description/urdf/ur10e.urdf.xacro
