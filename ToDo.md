@@ -12,14 +12,15 @@ Final correct URDF creation (robot and docker):
 11. Create docker compose files for AA and AB, both indoor and outdoor (4)
 
 Grasshopper updates with corrected URDF:
-1. Naming conventions should correspond to the MobileRobot class, especially in visualize robot block, and make it a ghcomponent not compas fab one.
+1. ~Naming conventions should correspond to the MobileRobot class, especially in visualize robot block, and make it a ghcomponent not compas fab one.~
 2. Remove local loading of the mobile robot
 3. options to load from docker, robot (AA and AB), (from linux machine)
 4. Check speed of the inverse_kinematics vs analytical
-5. Argument wheel_type no longer relevant, the TF frames should be coming from the ROS
+5. ~Argument wheel_type no longer relevant, the TF frames should be coming from the ROS~
 6. Integrate necessary transformations for inverse_kinematics and planning into the MobileRobot class.
 7. Document which transformations are necessary for which action. (for motion planing etc.) Make visualization.
-8. Make transformations into methods like from_WCF_to_BCF(frame_WCF) from_BCF_to_WCF(frame_BCF) etc. 
+8. ~Make transformations into methods like from_WCF_to_BCF(frame_WCF) from_BCF_to_WCF(frame_BCF) etc.~
+9. Check all motion planning blocks.
 
 * Check true lift translation by using ROS (measure)
 * On mobile_robot class, if robot is loaded locally, define a fixed top_lift_frame from forward kinematics at initialization.
