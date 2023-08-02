@@ -21,6 +21,7 @@ Grasshopper updates with corrected URDF:
 7. Document which transformations are necessary for which action. (for motion planing etc.) Make visualization.
 8. ~Make transformations into methods like from_WCF_to_BCF(frame_WCF) from_BCF_to_WCF(frame_BCF) etc.~
 9. Check all motion planning blocks.
+10. Test setting the robot.RCF from tf tree.
 
 * Check true lift translation by using ROS (measure)
 * On mobile_robot class, if robot is loaded locally, define a fixed top_lift_frame from forward kinematics at initialization.
