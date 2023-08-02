@@ -14,7 +14,7 @@ astra_camera: Cannot locate rosdep definition for [libuvc]
 * new packages of "roboteq_bms", "robotnik_signal_manager", and "rosserial" throw errors. \
 cannot find node "roboteq_bms.py", leds_driver_node.py", and "serial_node.py" \
 FIX?: replacing the package by the original version
-* in "screen -r bringup" leds_node is red, thus not running
+* ~in "screen -r bringup" leds_node is red, thus not running~
 * changed in robot_leds.py: \
 cmd_vel_topic_name = rospy.get_param(self.node_name + "/cmd_vel") \
 to \
