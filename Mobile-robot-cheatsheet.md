@@ -14,21 +14,24 @@
 
 * To see and resurrect the launch files on the robot:
 
-      screen -r bringup
+      screen -r arm_bringup
       ctrl + C
       ent + R + ent
 
-* Launch the robot arm on the robot
+* To detach from screen:
 
-      roslaunch summit_xl_bringup arm_complete.launch run_traj_control:=true
+      ctrl + A + D
 
-* Launch the moveit configuration
+* To boot everything:
+
+      ./bringup.sh
+
+~~* Launch the robot arm on the robot~~
+~~roslaunch summit_xl_bringup arm_complete.launch run_traj_control:=true~~
+
+* Launch the moveit configuration and control:
 
       roslaunch rbvogui_xl_ur10e_liftkit_moveit_config demo.launch
-
-* Launch the rosbridge
-
-      roslaunch rosbridge_server rosbridge_websocket.launch
 
 * Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers
 
