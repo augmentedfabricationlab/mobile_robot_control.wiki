@@ -31,11 +31,23 @@
 
 * Launch the moveit configuration and control:
 
-      roslaunch rbvogui_xl_ur10e_liftkit_moveit_config demo.launch
+      roslaunch rbvogui_xl_ur10e_liftkit_moveit_config rbvogui_xl_control.launch
 
 * Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers
 
      roslaunch file_server file_server.launch
+
+* Set the lift height:
+
+     rostopic pub /robot/lift/lift_joint_position_controller/commd std_msgs/Float64 "data: 0.0" 
+
+* Check the lift height:
+
+     rostopic echo /robot/lift/ewellix_driver/lift/pos
+
+* Check the joint states:
+
+     rostopic echo /joint_states
 
 ## On the Windows computer
 
