@@ -39,7 +39,7 @@
 
 * Set the lift height:
 
-      rostopic pub /robot/lift/lift_joint_position_controller/commd std_msgs/Float64 "data: 0.0" 
+      rostopic pub /robot/lift/lift_joint_position_controller/command std_msgs/Float64 "data: 0.0" 
 
 * Check the lift height:
 
