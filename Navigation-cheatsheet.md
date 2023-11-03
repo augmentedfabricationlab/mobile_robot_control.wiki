@@ -21,10 +21,19 @@ destination folder and the name of the map as follows:
 
 First of all you have to load the map you are going to work with. To do this, execute:
 
-ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot
 
 The available maps can be found in the summit_xl_localization package, in the maps folder. If
 you want to change the map that is loaded:
 
-ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch
-prefix:=robot map_file:=file_to_load
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot map_file:=file_to_load
+
+Open rviz:
+
+      rviz
+
+Make sure fixed frame is robot_map. 
+
+Add the estimated poses by adding the topic PoseArray and set the topic /robot/particlecloud. This shows estimated poses. If you don't see them move the robot around.
+
+Use "2D pose estimate" on the top bar to approximately place the robot where it is on the map. Once you move the robot, the estimation will get better and better and more concentrated.
