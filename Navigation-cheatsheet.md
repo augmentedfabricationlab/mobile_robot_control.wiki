@@ -1,0 +1,30 @@
+-add graph here
+
+# Mapping
+
+The RB-Vogui robot is able to map its environment thanks to the lasers it is equipped with.
+
+Having the bringup launched, execute:
+
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization slam_gmapping.launch
+
+Once you have the desired map, execute the following command to save it:
+
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_saver.launch
+
+It will save your in the user home directory as map.yaml and map.png, but you can custom the
+destination folder and the name of the map as follows:
+
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_saver.launch map_name:=my_map destination_folder:=/path/to/map/folder
+
+# Localization
+
+First of all you have to load the map you are going to work with. To do this, execute:
+
+ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot
+
+The available maps can be found in the summit_xl_localization package, in the maps folder. If
+you want to change the map that is loaded:
+
+ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch
+prefix:=robot map_file:=file_to_load
