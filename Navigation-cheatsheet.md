@@ -28,6 +28,10 @@ you want to change the map that is loaded:
 
       ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot map_file:=file_to_load
 
+Once you have the map loaded, you need to run the localization program
+
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization amcl.launch
+
 Open rviz:
 
       rviz
