@@ -40,3 +40,7 @@ Use "2D pose estimate" on the top bar to approximately place the robot where it 
 
 ![Screenshot from 2023-11-03 14-40-00](https://github.com/augmentedfabricationlab/mobile_robot_control/assets/57141347/afeabb63-826e-4e9d-b22a-011f5c3236a6)
 
+# Path planning
+
+
+
