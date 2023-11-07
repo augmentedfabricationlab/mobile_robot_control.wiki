@@ -6,6 +6,8 @@ Simplified:
 
 <img width="760" alt="move_base_diagram" src="https://github.com/augmentedfabricationlab/mobile_robot_control/assets/57141347/aea9979b-7965-491c-886c-bbe688bcfdb5">
 
+Watch these video series to understand basic navigation concepts better: https://www.youtube.com/watch?v=5nZc5iSr5is&ab_channel=TheConstruct
+
 # Mapping
 
 The RB-Vogui robot is able to map its environment thanks to the lasers it is equipped with.
