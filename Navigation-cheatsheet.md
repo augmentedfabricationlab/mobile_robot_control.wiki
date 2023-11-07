@@ -2,6 +2,10 @@
 
 ![overview_tf_small](https://github.com/augmentedfabricationlab/mobile_robot_control/assets/57141347/dd9f00fc-a5b8-4ed2-adc5-ac285ab22197)
 
+Simplified:
+
+<img width="760" alt="move_base_diagram" src="https://github.com/augmentedfabricationlab/mobile_robot_control/assets/57141347/aea9979b-7965-491c-886c-bbe688bcfdb5">
+
 # Mapping
 
 The RB-Vogui robot is able to map its environment thanks to the lasers it is equipped with.
