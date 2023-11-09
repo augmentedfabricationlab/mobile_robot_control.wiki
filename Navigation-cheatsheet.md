@@ -8,37 +8,15 @@ Simplified:
 
 Watch these video series to understand basic navigation concepts better: https://www.youtube.com/watch?v=5nZc5iSr5is&ab_channel=TheConstruct
 
-# Mapping
+# SLAM Mapping & Localization
 
-The RB-Vogui robot is able to map its environment thanks to the lasers it is equipped with.
+Open up the localization screen:
 
-Having the bringup launched, execute:
+      screen -r localization
 
-      ROS_NAMESPACE=robot roslaunch summit_xl_localization slam_gmapping.launch
+Start 'slam_gmapping' and 'amcl' for simultaneous localization and mapping.
 
-Once you have the desired map, execute the following command to save it:
-
-      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_saver.launch
-
-It will save your in the user home directory as map.yaml and map.png, but you can custom the
-destination folder and the name of the map as follows:
-
-      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_saver.launch map_name:=my_map destination_folder:=/path/to/map/folder
-
-# Localization
-
-First of all you have to load the map you are going to work with. To do this, execute:
-
-      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot
-
-The available maps can be found in the summit_xl_localization package, in the maps folder. If
-you want to change the map that is loaded:
-
-      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_server.launch prefix:=robot map_file:=file_to_load
-
-Once you have the map loaded, you need to run the localization program
-
-      ROS_NAMESPACE=robot roslaunch summit_xl_localization amcl.launch
+To detach a screen press ctrl+A+D.
 
 Open rviz:
 
@@ -54,5 +32,12 @@ Use "2D pose estimate" on the top bar to approximately place the robot where it 
 
 # Path planning
 
+Using '2D Nav Goal' on rviz, send the goal pose for the robot.
+
+# Saving and using a map 
+
+Once you have the desired map, execute the following command to save it (with a custom destination folder and the name of the map as follows):
+
+      ROS_NAMESPACE=robot roslaunch summit_xl_localization map_saver.launch map_name:=my_map destination_folder:=/path/to/map/folder
 
 
