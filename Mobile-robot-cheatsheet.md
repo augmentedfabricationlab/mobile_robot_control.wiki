@@ -26,6 +26,11 @@
 
       ./bringup.sh
 
+
+* Launch for the robot driver, moveit etc.:
+
+     ~/catkin_ws/src/vogui_packages/robot/rbvogui_common/moveit/rbvogui_xl_ur10e_liftkit_moveit_config/launch$ roslaunch rbvogui_xl_ur10e_liftkit_moveit_config rbvogui_xl_control.launch
+
 ~~* Launch the robot arm on the robot~~
 ~~roslaunch summit_xl_bringup arm_complete.launch run_traj_control:=true~~
 
