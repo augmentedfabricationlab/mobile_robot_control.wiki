@@ -2,6 +2,19 @@ In case the robot wheel is stuck outside the operational window.
 Can be verified using:
 `screen -r bringup`
 
+## Connecting the laptop to the motor driver:
+Using a mini-usb cable, connect to the driver board that is the issue. 
+* Commonly the back left wheel (illustrated in the image below)
+##### IMAGE OF THE MOTOR DRIVER #####
+
+## Starting DriveWare:
+DriveWare can be downloaded here: https://www.a-m-c.com/driveware-7-4/
+To control the motor(driver) open DriveWare.
+* For Interface select "USB"
+* Press the refresh button next to Drive Address
+* Press Connect
+<img width="959" alt="image" src="https://github.com/user-attachments/assets/34ba25c5-e948-4bac-be7d-9bf91e281cbe" />
+
 ## Position Limits:
 Here the minimum and maximum value for the motor encoder are set.
 Generally this value should not be changed, when removing the constraint, ensure the target and measured positions are accurate using the "Multimeter".
