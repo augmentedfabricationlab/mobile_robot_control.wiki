@@ -2,6 +2,15 @@
 
 ### Move base by velocity command:
 
+rostopic pub /robot/robotnik_base_control/cmd_vel geometry_msgs/Twist "linear:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0" 
+
 ### Rostopic list:
 
 * $ rostopic list
