@@ -2,18 +2,18 @@
 
 ## Necessary command lines:
 
-* Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers
+* Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers:
 
       roslaunch file_server file_server.launch
 
-
-* Launch for the moveit:
+* Launch for the moveit move_group (without the fake joint value publishers):
+!!! Import
 
       cd catkin_ws
       source devel/setup.bash
       roslaunch rbvogui_xl_ur20_liftkit_moveit_config move_group.launch
 
-to overcome the error, first:
+* Launch for the moveit move_group (without the fake joint value publishers):
 
       roslaunch rbvogui_xl_ur20_liftkit_moveit_config demo.launch
 
