@@ -7,14 +7,16 @@
       roslaunch file_server file_server.launch
 
 * Launch for the moveit move_group (without the fake joint value publishers):
-!!! Import
+!!! Important: This command gives an error sometimes. If so, 1. run the below demo.launch file, 2. CTRL+C to cancel it, 3. run the move_group.launch file again.
 
       cd catkin_ws
       source devel/setup.bash
       roslaunch rbvogui_xl_ur20_liftkit_moveit_config move_group.launch
 
-* Launch for the moveit move_group (without the fake joint value publishers):
+* Launch for the moveit demo (with the fake joint value publishers, do not run move_group and demo at the same time!):
 
+      cd catkin_ws
+      source devel/setup.bash
       roslaunch rbvogui_xl_ur20_liftkit_moveit_config demo.launch
 
 ## Visualisation:
@@ -37,7 +39,7 @@
 
       rostopic echo /joint_states
 
-# Monitoring command lines:
+## Monitoring command lines:
 
 * To see and resurrect the launch files on the robot:
 
@@ -66,11 +68,11 @@
       roslaunch rbvogui_xl_ur10e_liftkit_moveit_config rbvogui_xl_control.launch
 -----
 
-## On the Windows computer
+# On the Windows computer
 
 * On the Grasshopper file, you should be able to connect to the Ros master on the robot and load the robot model.
 
-## On the Linux computer (in case you need for external tasks e.g. object perception)
+# On the Linux computer (in case you need for external tasks e.g. object perception)
 
 * Connect to robot Ros master:
 
