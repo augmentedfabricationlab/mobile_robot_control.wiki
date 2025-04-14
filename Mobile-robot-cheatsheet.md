@@ -21,6 +21,8 @@ to overcome the error, first:
 
       rviz
 
+![Screenshot from 2025-04-14 10-51-02](https://github.com/user-attachments/assets/e1c0966a-8c6b-4dc7-9e14-d6aa7aff201b)
+
 ## Lift and joint states:
 
 * Set the lift height:
