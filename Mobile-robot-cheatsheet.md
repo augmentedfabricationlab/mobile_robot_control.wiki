@@ -1,16 +1,37 @@
-## On the Linux computer
+## On the Mobile Robot
 
-* Connect to robot Ros master:
+# Necessary command lines:
 
-      export ROS_MASTER_URI=http://Hostname:11311
-      cd ~/catkin_ws
+* Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers
+
+      roslaunch file_server file_server.launch
+
+
+* Launch for the moveit:
+
+      cd catkin_ws
       source devel/setup.bash
+      roslaunch rbvogui_xl_ur20_liftkit_moveit_config move_group.launch
 
-* If cannot connect, add the IP address of the robot to /etc/hosts file on the computer, and add the IP address of the computer to /etc/hosts file on the robot by running the line below and editing the file.
+to overcome the error, first:
 
-      sudo nano /etc/hosts
+      roslaunch rbvogui_xl_ur20_liftkit_moveit_config demo.launch
 
-## On the Mobile robot
+# Lift and joint states:
+
+* Set the lift height:
+
+      rostopic pub /robot/lift/lift_joint_position_controller/command std_msgs/Float64 "data: 0.0" 
+
+* Check the lift height:
+
+      rostopic echo /robot/lift/ewellix_driver/lift/pos
+
+* Check the joint states:
+
+      rostopic echo /joint_states
+
+# Monitoring command lines:
 
 * To see and resurrect the launch files on the robot:
 
@@ -26,7 +47,7 @@
 
       ./bringup.sh
 
-
+----
 * Launch for the robot driver, moveit etc.:
 
      ~/catkin_ws/src/vogui_packages/robot/rbvogui_common/moveit/rbvogui_xl_ur10e_liftkit_moveit_config/launch$ roslaunch rbvogui_xl_ur10e_liftkit_moveit_config rbvogui_xl_control.launch
@@ -37,23 +58,20 @@
 * Launch the moveit configuration and control:
 
       roslaunch rbvogui_xl_ur10e_liftkit_moveit_config rbvogui_xl_control.launch
-
-* Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers
-
-      roslaunch file_server file_server.launch
-
-* Set the lift height:
-
-      rostopic pub /robot/lift/lift_joint_position_controller/command std_msgs/Float64 "data: 0.0" 
-
-* Check the lift height:
-
-      rostopic echo /robot/lift/ewellix_driver/lift/pos
-
-* Check the joint states:
-
-      rostopic echo /joint_states
+-----
 
 ## On the Windows computer
 
 * On the Grasshopper file, you should be able to connect to the Ros master on the robot and load the robot model.
+
+## On the Linux computer (in case you need for external tasks e.g. object perception)
+
+* Connect to robot Ros master:
+
+      export ROS_MASTER_URI=http://Hostname:11311
+      cd ~/catkin_ws
+      source devel/setup.bash
+
+* If cannot connect, add the IP address of the robot to /etc/hosts file on the computer, and add the IP address of the computer to /etc/hosts file on the robot by running the line below and editing the file.
+
+      sudo nano /etc/hosts
