@@ -1,6 +1,6 @@
-## On the Mobile Robot
+# On the Mobile Robot
 
-# Necessary command lines:
+## Necessary command lines:
 
 * Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers
 
@@ -17,7 +17,11 @@ to overcome the error, first:
 
       roslaunch rbvogui_xl_ur20_liftkit_moveit_config demo.launch
 
-# Lift and joint states:
+## Visualisation:
+
+      rviz
+
+## Lift and joint states:
 
 * Set the lift height:
 
