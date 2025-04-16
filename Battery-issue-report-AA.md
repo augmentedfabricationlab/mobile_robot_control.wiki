@@ -1,6 +1,7 @@
 Problem: The pins on the charger connector and the robot connector have burnt. The battery fuse (F1 - 25A beige fuse on it) was burnt. Also rostopic /robot/battery_estimator/data returned nothing. The robot was not charging.
 
 Solution: Connected the manual charger 4 red cables (positive) to F1, and 4 black (negative) to port 2 directly. Changed the fuse. The robot is now charging. 
+Note: We took the 25A fuse from F14 (UR fuse) and put a 20 there cause there were no other 25A. (robotnik confirmed) This should be changed back to 25A.
 
 The docking station with plates can be used to charge as well but, both batteries SHOULD NOT be connected at the same time.
 
