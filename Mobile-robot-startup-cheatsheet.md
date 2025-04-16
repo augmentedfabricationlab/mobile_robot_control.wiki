@@ -1,3 +1,11 @@
+# Start the robot:
+
+* Turn the key. 
+
+* Press the Restart button for couple seconds, the light will turn off.
+
+* Wait until the lights are yellow/green, turn the robot arm on.
+
 # On the Mobile Robot
 
 ## Necessary command lines:
