@@ -7,3 +7,8 @@ The docking station with plates can be used to charge as well but, both batterie
 The robot_params/common/battery_params.env had wrong BMS model (roboteq), corrected to daly. Now the rostopic publishes the values.
 
 Next: The connector modules will be purchased and resoldered to make charging from docker feasible again.
+
+![IMG_9649](https://github.com/user-attachments/assets/af0be817-16e5-43e2-86e5-f17ed934ed1f)
+![IMG_9648](https://github.com/user-attachments/assets/2ce7488d-90f0-482c-9d10-42ade8e5e8cb)
+![IMG_9651](https://github.com/user-attachments/assets/d316b784-7cf6-4c66-af83-eb7b935ad802)
+![BMS](https://github.com/user-attachments/assets/26a5c70e-ef4c-408b-bf57-544dedc0cd84)
