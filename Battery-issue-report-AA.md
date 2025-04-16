@@ -12,3 +12,5 @@ Next: The connector modules will be purchased and resoldered to make charging fr
 ![IMG_9648](https://github.com/user-attachments/assets/2ce7488d-90f0-482c-9d10-42ade8e5e8cb)
 ![IMG_9651](https://github.com/user-attachments/assets/d316b784-7cf6-4c66-af83-eb7b935ad802)
 ![BMS](https://github.com/user-attachments/assets/26a5c70e-ef4c-408b-bf57-544dedc0cd84)
+![IMG_9674](https://github.com/user-attachments/assets/38e09b5c-83fb-41cb-a36d-7c3798fe19e1)
+![IMG_9672 (1)](https://github.com/user-attachments/assets/07304f5e-7675-425f-840e-0db3c93ddd23)
