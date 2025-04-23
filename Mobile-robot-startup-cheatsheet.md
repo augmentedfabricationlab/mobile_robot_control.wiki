@@ -15,17 +15,28 @@
       roslaunch file_server file_server.launch
 
 * Launch for the moveit move_group (without the fake joint value publishers):
-!!! Important: This command gives an error sometimes. If so, 1. run the below demo.launch file, 2. CTRL+C to cancel it, 3. run the move_group.launch file again.
+
+!!! Important: This command gives an error sometimes. If so, 
+
+1. run the below demo.launch file, 
+
+2. CTRL+C to cancel it, 
+
+3. run the move_group.launch file again. 
+
+(with the fake joint value publishers, do not run move_group and demo at the same time!)
+
+      cd catkin_ws
+      source devel/setup.bash
+      roslaunch rbvogui_xl_ur20_liftkit_moveit_config demo.launch
+
+
+CTRL+C
 
       cd catkin_ws
       source devel/setup.bash
       roslaunch rbvogui_xl_ur20_liftkit_moveit_config move_group.launch
 
-* Launch for the moveit demo (with the fake joint value publishers, do not run move_group and demo at the same time!):
-
-      cd catkin_ws
-      source devel/setup.bash
-      roslaunch rbvogui_xl_ur20_liftkit_moveit_config demo.launch
 
 ## Visualisation:
 
