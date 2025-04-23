@@ -1,6 +1,6 @@
 Welcome to the mobile_robot_control wiki!
 
-[Mobile Robot Startup cheatsheet](https://github.com/augmentedfabricationlab/mobile_robot_control/wiki/Mobile-robot-startup-cheatsheet)
+[Mobile robot start cheatsheet](https://github.com/augmentedfabricationlab/mobile_robot_control/wiki/Mobile-robot-startup-cheatsheet)
 
 [Simulation cheatsheet](https://github.com/augmentedfabricationlab/mobile_robot_control/wiki/Simulation-cheatsheet)
 
