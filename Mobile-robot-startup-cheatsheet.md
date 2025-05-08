@@ -12,6 +12,12 @@
 
 * Launch the file servers and ros_bridge on the robot to be able to retrieve files from other computers:
 
+* Launch the terminal on your laptop and exectute the following commands:
+
+      ssh robotab@192.168.0.200
+ 
+* Insert the password for the robot
+
       roslaunch file_server file_server.launch
 
 * Launch for the moveit move_group (without the fake joint value publishers):
