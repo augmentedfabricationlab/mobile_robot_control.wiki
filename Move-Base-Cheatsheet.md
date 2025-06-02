@@ -1,5 +1,20 @@
 ### Move base by distance command:
 
+rosservice call /robot/robot_local_control/NavigationComponent/MoveComponent/add "procedure:
+  goal:
+    x: 0.0
+    y: 0.0
+    theta: 0.0
+  maximum_velocity:
+    linear:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    angular:
+      x: 0.0
+      y: 0.0
+      z: 0.0"
+
 ### Move base by velocity command:
 
 rostopic pub /robot/robotnik_base_control/cmd_vel geometry_msgs/Twist "linear:
