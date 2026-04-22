@@ -3,11 +3,19 @@
 ## To connect from other stations
 
 ```bash
-ros2 launch rosbridge_server rosbridge_websocket_launch.xml```
+ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+```
 
 ## To load the robot from other stations: (wip)
-skip
 
+```bash
+source ~/other_ws/install/setup.bash
+ros2 run file_server2 file_server2_node
+```
+
+```bash
+ros2 launch shrxl-200102aa_moveit_config move_group.launch.py 
+```
 
 # Using the Move Motion Primitive of the Mobile Base
 
