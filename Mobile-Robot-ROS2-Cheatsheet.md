@@ -65,3 +65,9 @@ ros2 service call /robot/move/_action/cancel_goal action_msgs/srv/CancelGoal "{g
 `response:`
 `action_msgs.srv.CancelGoal_Response(return_code=0, goals_canceling=[action_msgs.msg.GoalInfo(goal_id=unique_identifier_msgs.msg.UUID(uuid=array([199,  73,  74, 225, 130, 173,  64, 217, 183, 201,  52, 110, 170,`
        `177,  63, 230], dtype=uint8)), stamp=builtin_interfaces.msg.Time(sec=1776429026, nanosec=567745944))])`
+
+## Check the goal status
+
+```bash
+ros2 topic echo /robot/move/_action/status
+```
