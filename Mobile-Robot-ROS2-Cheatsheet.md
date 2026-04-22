@@ -71,3 +71,15 @@ ros2 service call /robot/move/_action/cancel_goal action_msgs/srv/CancelGoal "{g
 ```bash
 ros2 topic echo /robot/move/_action/status
 ```
+
+## Goal Status
+
+Code | Name | Meaning
+-- | -- | --
+0 | UNKNOWN | Should not normally appear
+1 | ACCEPTED | Goal accepted but not yet executing
+2 | EXECUTING | Goal is currently running
+3 | CANCELING | Cancel requested, stopping
+4 | SUCCEEDED | Goal finished successfully
+5 | CANCELED | Goal was canceled
+6 | ABORTED | Goal failed
