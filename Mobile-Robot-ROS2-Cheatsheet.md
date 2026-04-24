@@ -24,6 +24,8 @@ ros2 launch shrxl-200102aa_moveit_config move_group.launch.py
 ```
 # Motion planning and execution via Moveit
 
+## Run trajectory controller included MoveIt launch
+
 Start the UR arm using the Teach Pendant. Make sure that remote control is enabled. Make sure the External Control is loaded as a program. Then, execute the program from ROS using the following service.
 
 ```bash
@@ -32,13 +34,11 @@ ros2 service call /robot/arm/dashboard_client/play std_srvs/srv/Trigger {}
 
 Make sure that the program is running. Make sure that joint_trajectory_controller is active.
 
-
 ```bash
 ros2 control list_controllers --ros-args -r __ns:=/robot/arm
 ```
 
 If not, active it:
-
 
 ```bash
 ros2 control switch_controllers --activate joint_trajectory_controller --ros-args -r __ns:=/robot/arm
@@ -48,13 +48,11 @@ Run MoveIt to control the arm from ROS 2.
 
 For SHRXL-200102AA:
 
-
 ```bash
 ros2 launch robot_bringup robot_moveit.launch.py moveit_package:=shrxl-200102aa_moveit_config
 ```
 
 For SHRXL-200102AB:
-
 
 ```bash
 ros2 launch robot_bringup robot_moveit.launch.py moveit_package:=shrxl-200102ab_moveit_config
@@ -64,10 +62,13 @@ ros2 launch robot_bringup robot_moveit.launch.py moveit_package:=shrxl-200102ab_
 
 To see the status:
 
+```bash
 ros2 topic echo /robot/move_action/_action/status
+```
 
 Send joint values: (change plan_only to execute)
 
+```bash
 ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
   request: {
     group_name: 'arm',
@@ -91,9 +92,11 @@ ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
     plan_only: true
   }
 }"
+```
 
 Send pose goal:
 
+```bash
 ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
   request: {
     group_name: 'arm',
@@ -131,10 +134,13 @@ ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
     plan_only: true
   }
 }"
+```
 
 To cancel a goal:
 
+```bash
 ros2 service call /robot/execute_trajectory/_action/cancel_goal action_msgs/srv/CancelGoal "{}"
+```
 
 # Using the Move Motion Primitive of the Mobile Base
 
