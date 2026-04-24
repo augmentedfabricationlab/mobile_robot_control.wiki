@@ -1,3 +1,5 @@
+P.S. Based on the Robotnik instructions from the manual.
+
 # General Commands
 
 ## To connect from other stations
@@ -6,15 +8,56 @@
 ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 ```
 
-## To load the robot from other stations: (wip)
+## To load the robot model from other stations: (wip)
+
+Run the file server:
 
 ```bash
 source ~/other_ws/install/setup.bash
 ros2 run file_server2 file_server2_node
 ```
 
+Run a moveit launch:
+
 ```bash
 ros2 launch shrxl-200102aa_moveit_config move_group.launch.py 
+```
+# Motion planning and execution via Moveit
+
+Start the UR arm using the Teach Pendant. Make sure that remote control is enabled. Make sure the External Control is loaded as a program. Then, execute the program from ROS using the following service.
+
+```bash
+ros2 service call /robot/arm/dashboard_client/play std_srvs/srv/Trigger {}
+```
+
+Make sure that the program is running. Make sure that joint_trajectory_controller is active.
+
+
+```bash
+ros2 control list_controllers --ros-args -r __ns:=/robot/arm
+```
+
+If not, active it:
+
+
+```bash
+ros2 control switch_controllers --activate joint_trajectory_controller --ros-args -r __ns:=/robot/arm
+```
+
+Run MoveIt to control the arm from ROS 2.
+
+For SHRXL-200102AA:
+
+
+```bash
+ros2 launch robot_bringup robot_moveit.launch.py moveit_package:=shrxl-200102aa_moveit_config
+```
+
+For SHRXL-200102AB:
+
+
+```bash
+ros2 launch robot_bringup robot_moveit.launch.py moveit_package:=shrxl-200102ab_moveit_config
 ```
 
 # Using the Move Motion Primitive of the Mobile Base
