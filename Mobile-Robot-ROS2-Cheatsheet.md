@@ -60,6 +60,82 @@ For SHRXL-200102AB:
 ros2 launch robot_bringup robot_moveit.launch.py moveit_package:=shrxl-200102ab_moveit_config
 ```
 
+## Control the robot via the action calls:
+
+To see the status:
+
+ros2 topic echo /robot/move_action/_action/status
+
+Send joint values: (change plan_only to execute)
+
+ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
+  request: {
+    group_name: 'arm',
+    pipeline_id: 'ompl',
+    num_planning_attempts: 3,
+    allowed_planning_time: 5.0,
+    max_velocity_scaling_factor: 0.1,
+    max_acceleration_scaling_factor: 0.1,
+    goal_constraints: [{
+      joint_constraints: [
+        {joint_name: 'robot_arm_shoulder_pan_joint', position: -0.6591, tolerance_above: 0.01, tolerance_below: 0.01, weight: 1.0},
+        {joint_name: 'robot_arm_shoulder_lift_joint', position: -2.5505, tolerance_above: 0.01, tolerance_below: 0.01, weight: 1.0},
+        {joint_name: 'robot_arm_elbow_joint', position: -2.1417, tolerance_above: 0.01, tolerance_below: 0.01, weight: 1.0},
+        {joint_name: 'robot_arm_wrist_1_joint', position: -0.0117, tolerance_above: 0.01, tolerance_below: 0.01, weight: 1.0},
+        {joint_name: 'robot_arm_wrist_2_joint', position: 1.5687, tolerance_above: 0.01, tolerance_below: 0.01, weight: 1.0},
+        {joint_name: 'robot_arm_wrist_3_joint', position: -0.60, tolerance_above: 0.01, tolerance_below: 0.01, weight: 1.0}
+      ]
+    }]
+  },
+  planning_options: {
+    plan_only: true
+  }
+}"
+
+Send pose goal:
+
+ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
+  request: {
+    group_name: 'arm',
+    pipeline_id: 'ompl',
+    num_planning_attempts: 3,
+    allowed_planning_time: 5.0,
+    max_velocity_scaling_factor: 0.1,
+    max_acceleration_scaling_factor: 0.1,
+    goal_constraints: [{
+      position_constraints: [{
+        header: {frame_id: 'robot_base_footprint'},
+        link_name: 'robot_arm_tool0',
+        target_point_offset: {x: 0.0, y: 0.0, z: 0.0},
+        constraint_region: {
+          primitives: [{type: 1, dimensions: [0.01, 0.01, 0.01]}],
+          primitive_poses: [{
+            position: {x: 0.844, y: -0.708, z: 0.946},
+            orientation: {w: 1.0}
+          }]
+        },
+        weight: 1.0
+      }],
+      orientation_constraints: [{
+        header: {frame_id: 'robot_base_footprint'},
+        link_name: 'robot_arm_tool0',
+        orientation: {x: -0.685, y: 0.728, z: -0.006, w: -0.004},
+        absolute_x_axis_tolerance: 0.05,
+        absolute_y_axis_tolerance: 0.05,
+        absolute_z_axis_tolerance: 0.05,
+        weight: 1.0
+      }]
+    }]
+  },
+  planning_options: {
+    plan_only: true
+  }
+}"
+
+To cancel a goal:
+
+ros2 service call /robot/execute_trajectory/_action/cancel_goal action_msgs/srv/CancelGoal "{}"
+
 # Using the Move Motion Primitive of the Mobile Base
 
 - Use 1 axis at a time: either x, y or theta - not combined. This creates an issue for motions being mixed up and robot behaves unexpectedly.
