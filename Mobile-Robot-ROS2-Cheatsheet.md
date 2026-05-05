@@ -5,7 +5,15 @@ P.S. Based on the Robotnik instructions from the manual.
 ## To connect from other stations
 
 ```bash
+source ~/other_ws/install/setup.bash
 ros2 launch rosbridge_server rosbridge_websocket_launch.xml
+```
+
+## To publish tf frames
+
+```bash
+source ~/other_ws/install/setup.bash
+ros2 run tf2_web_republisher tf2_web_republisher_node 
 ```
 
 ## To load the robot model from other stations: (wip)
