@@ -34,7 +34,7 @@ ros2 launch shrxl-200102aa_moveit_config move_group.launch.py
 
 ## Run trajectory controller included MoveIt launch
 
-Start the UR arm using the Teach Pendant. Make sure that remote control is enabled. Make sure the External Control is loaded as a program. Then, execute the program from ROS using the following service.
+Start the UR arm using the Teach Pendant. Make sure the ros_external_control is loaded as a program in automatic mode. Run the program on the pendant and  change to remote control mode. Then, execute the program from ROS using the following service.
 
 ```bash
 ros2 service call /robot/arm/dashboard_client/play std_srvs/srv/Trigger {}
@@ -75,6 +75,12 @@ ros2 topic echo /robot/move_action/_action/status
 ```
 
 Send joint values: (change plan_only to execute)
+
+To see current joint values and update the action call:
+
+```bash
+ros2 topic echo /robot/arm/dynamic_joint_states --once
+```
 
 ```bash
 ros2 action send_goal /robot/move_action moveit_msgs/action/MoveGroup "{
