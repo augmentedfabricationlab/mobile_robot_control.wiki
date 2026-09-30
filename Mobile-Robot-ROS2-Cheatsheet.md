@@ -11,6 +11,7 @@ ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 ## ros bridge increase file size and timeout
 
 ```bash
+source ~/other_ws/install/setup.bash
 ros2 launch rosbridge_server rosbridge_websocket_launch.xml max_message_size:=100000000 fragment_timeout:=600
 ```
 
