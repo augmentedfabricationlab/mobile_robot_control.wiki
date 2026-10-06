@@ -8,7 +8,7 @@ P.S. Based on the Robotnik instructions from the manual.
 source ~/other_ws/install/setup.bash
 ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 ```
-## ros bridge increase file size and timeout
+## ros bridge with increase file size and timeout
 
 ```bash
 source ~/other_ws/install/setup.bash
