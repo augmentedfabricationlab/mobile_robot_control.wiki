@@ -1,5 +1,11 @@
 P.S. Based on the Robotnik instructions from the manual.
 
+# Ros Domain IDs
+
+For AA: export ROS_DOMAIN_ID=20
+
+For AB: export ROS_DOMAIN_ID=38
+
 # General Commands
 
 ## To connect from other stations
